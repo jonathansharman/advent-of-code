@@ -23,7 +23,7 @@ pub const COMPASS: [Vector; 8] = [
 ];
 
 /// A rectangular grid of tiles.
-#[derive(Clone)]
+#[derive(Clone, PartialEq, Eq, Hash)]
 pub struct Grid<T> {
 	tiles: Vec<T>,
 	size: Vector,
