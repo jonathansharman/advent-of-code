@@ -1,0 +1,7 @@
+[package]
+edition = "2024"
+name = "aoc-2026"
+version = "0.1.0"
+
+[dependencies]
+aoc = { path = ".." }
