@@ -1,8 +1,10 @@
+use std::collections::HashSet;
+
 use aoc::input;
 use itertools::Itertools;
 
 aoc::test::test_part!(test1, part1, 26802);
-aoc::test::test_part!(test2, part2, ?);
+aoc::test::test_part!(test2, part2, 38501760);
 
 pub fn part1() -> usize {
 	let buttons = parse_buttons();
@@ -16,7 +18,18 @@ pub fn part1() -> usize {
 }
 
 pub fn part2() -> usize {
-	0
+	let buttons = parse_buttons();
+	let mut values = HashSet::from([0]);
+	let mut queue = vec![0];
+	while let Some(n) = queue.pop() {
+		for button in &buttons {
+			let next = button.press(n);
+			if next <= 9999 && values.insert(next) {
+				queue.push(next);
+			}
+		}
+	}
+	values.into_iter().sum()
 }
 
 #[derive(Eq, PartialEq, Hash, Debug)]
