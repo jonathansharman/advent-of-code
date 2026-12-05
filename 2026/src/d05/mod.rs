@@ -21,7 +21,7 @@ pub fn part2() -> usize {
 
 #[derive(Eq, PartialEq, Hash, Debug)]
 enum Button {
-	Append(String),
+	Append(usize),
 	Multiply(usize),
 	Divide(usize),
 	Replace {
@@ -34,18 +34,32 @@ enum Button {
 
 impl Button {
 	fn press(&self, value: usize) -> usize {
-		// TODO: Use math instead of string manipulation for all cases.
 		match self {
-			Button::Append(n) => format!("{value}{n}").parse().unwrap(),
+			Button::Append(n) => {
+				let len = if *n == 0 { 1 } else { n.ilog10() + 1 };
+				value * 10usize.pow(len) + n
+			}
 			Button::Multiply(n) => value * n,
 			Button::Divide(n) => value / n,
+			// TODO: Use math instead of string manipulation?
 			Button::Replace { from, to } => {
-				format!("{value}").replace(from, to).parse().unwrap()
+				value.to_string().replace(from, to).parse().unwrap()
 			}
-			Button::Octal => format!("{value:o}").parse().unwrap(),
+			Button::Octal => octal(value),
 			Button::Backspace => value / 10,
 		}
 	}
+}
+
+fn octal(mut decimal: usize) -> usize {
+	let mut octal = 0;
+	let mut len = 0;
+	while decimal > 0 {
+		octal += (decimal % 8) * 10usize.pow(len);
+		len += 1;
+		decimal /= 8;
+	}
+	octal
 }
 
 fn parse_buttons() -> Vec<Button> {
@@ -62,7 +76,7 @@ fn parse_buttons() -> Vec<Button> {
 					if let Some((from, to)) = word.split_once("->") {
 						Button::Replace { from, to }
 					} else {
-						Button::Append(word.to_owned())
+						Button::Append(word.parse().unwrap())
 					}
 				}
 			}
