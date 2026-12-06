@@ -389,6 +389,22 @@ impl<T: Node> Graph<T> {
 		self.0.remove_edge(b, a);
 	}
 
+	/// Removes the given node and any edges that touch it.
+	pub fn remove_node<Q>(&mut self, node: &Q)
+	where
+		T: Borrow<Q>,
+		Q: Hash + Eq + ?Sized,
+	{
+		let Some(edges_from) = self.edges_from(node) else {
+			return;
+		};
+		let neighbors = edges_from.keys().cloned().collect_vec();
+		for neighbor in neighbors {
+			self.remove_edge(node, neighbor.borrow());
+		}
+		self.0.nodes.remove(node);
+	}
+
 	/// The weight of the edge from node `from` to node `to`, if any.
 	pub fn weight<Q>(&self, from: &Q, to: &Q) -> Option<usize>
 	where
