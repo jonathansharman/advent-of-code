@@ -89,13 +89,11 @@ impl Cave {
 									});
 								}
 							}
-							'/' => {
-								if c.1 < self.width() - 1 {
-									next_beam_fronts.push(BeamFront {
-										direction: Direction::Right,
-										coords: (c.0, c.1 + 1),
-									});
-								}
+							'/' if c.1 < self.width() - 1 => {
+								next_beam_fronts.push(BeamFront {
+									direction: Direction::Right,
+									coords: (c.0, c.1 + 1),
+								});
 							}
 							_ => {}
 						}
@@ -136,13 +134,11 @@ impl Cave {
 									});
 								}
 							}
-							'/' => {
-								if c.1 > 0 {
-									next_beam_fronts.push(BeamFront {
-										direction: Direction::Left,
-										coords: (c.0, c.1 - 1),
-									});
-								}
+							'/' if c.1 > 0 => {
+								next_beam_fronts.push(BeamFront {
+									direction: Direction::Left,
+									coords: (c.0, c.1 - 1),
+								});
 							}
 							_ => {}
 						}
@@ -183,13 +179,11 @@ impl Cave {
 									});
 								}
 							}
-							'/' => {
-								if c.0 < self.height() - 1 {
-									next_beam_fronts.push(BeamFront {
-										direction: Direction::Down,
-										coords: (c.0 + 1, c.1),
-									});
-								}
+							'/' if c.0 < self.height() - 1 => {
+								next_beam_fronts.push(BeamFront {
+									direction: Direction::Down,
+									coords: (c.0 + 1, c.1),
+								});
 							}
 							_ => {}
 						}
@@ -230,13 +224,11 @@ impl Cave {
 									});
 								}
 							}
-							'/' => {
-								if c.0 > 0 {
-									next_beam_fronts.push(BeamFront {
-										direction: Direction::Up,
-										coords: (c.0 - 1, c.1),
-									});
-								}
+							'/' if c.0 > 0 => {
+								next_beam_fronts.push(BeamFront {
+									direction: Direction::Up,
+									coords: (c.0 - 1, c.1),
+								});
 							}
 							_ => {}
 						}

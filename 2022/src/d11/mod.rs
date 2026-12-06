@@ -117,6 +117,6 @@ fn solve(part1: bool) -> u64 {
 			}
 		}
 	}
-	monkeys.sort_by(|m1, m2| m2.inspections.cmp(&m1.inspections));
+	monkeys.sort_by_key(|m| std::cmp::Reverse(m.inspections));
 	monkeys[0].inspections * monkeys[1].inspections
 }

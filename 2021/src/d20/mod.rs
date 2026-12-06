@@ -26,7 +26,7 @@ fn enhance(iter_count: u32) -> usize {
 		let unmapped_is_on = algo[0] && iter % 2 == 1;
 
 		let mut next_image = HashMap::new();
-		for ((i, j), _) in image.iter() {
+		for (i, j) in image.keys() {
 			for i in i - 1..=i + 1 {
 				for j in j - 1..=j + 1 {
 					let mut idx = 0;

@@ -105,8 +105,8 @@ impl State {
 						// Incoming
 						(Some(hall_amphipod), None) => {
 							let mut can_enter = hall_amphipod.home == r;
-							for d2 in d + 1..self.rooms[r].len() {
-								match self.rooms[r][d2] {
+							for &room in self.rooms[r].iter().skip(d + 1) {
+								match room {
 									Some(Amphipod { home }) => {
 										if home != r {
 											can_enter = false;
@@ -132,8 +132,8 @@ impl State {
 						// Outgoing
 						(None, Some(room_amphipod)) => {
 							let mut can_leave = room_amphipod.home != r;
-							for d2 in d + 1..self.rooms[r].len() {
-								if self.rooms[r][d2].unwrap().home != r {
+							for room in self.rooms[r].iter().skip(d + 1) {
+								if room.unwrap().home != r {
 									can_leave = true;
 									break;
 								}
