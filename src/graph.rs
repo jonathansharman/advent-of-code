@@ -145,6 +145,17 @@ impl<T: Node> Digraph<T> {
 		}
 	}
 
+	/// Inserts the given node with no edges, if the node doesn't already exist.
+	/// Returns whether the node was inserted.
+	///
+	/// Since [`Digraph::insert_edge`] implicitly creates missing nodes, this
+	/// method is often unnecessary, but it's useful for creating isolated
+	/// nodes.
+	pub fn insert_node(&mut self, n: T) -> bool {
+		self.edges.entry(n.clone()).or_default();
+		self.nodes.insert(n)
+	}
+
 	/// The weight of the edge from node `from` to node `to`, if any.
 	pub fn weight<Q>(&self, from: &Q, to: &Q) -> Option<usize>
 	where
@@ -387,6 +398,16 @@ impl<T: Node> Graph<T> {
 	{
 		self.0.remove_edge(a, b);
 		self.0.remove_edge(b, a);
+	}
+
+	/// Inserts the given node with no edges, if the node doesn't already exist.
+	/// Returns whether the node was inserted.
+	///
+	/// Since [`Graph::insert_edge`] implicitly creates missing nodes, this
+	/// method is often unnecessary, but it's useful for creating isolated
+	/// nodes.
+	pub fn insert_node(&mut self, n: T) -> bool {
+		self.0.insert_node(n)
 	}
 
 	/// Removes the given node and any edges that touch it.
