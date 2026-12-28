@@ -46,14 +46,14 @@ const UL: Tile = Tile([State::Open, State::Closed, State::Open, State::Closed]);
 impl Debug for Tile {
 	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		let c = match *self {
-			WALL => '#',
-			UD => '|',
-			LR => '-',
-			DR => 'F',
-			DL => '7',
-			UR => 'L',
-			UL => 'J',
-			_ => '.',
+			WALL => '▓',
+			UD => '│',
+			LR => '─',
+			DR => '╭',
+			DL => '╮',
+			UR => '╰',
+			UL => '╯',
+			_ => '░',
 		};
 		f.write_char(c)
 	}
