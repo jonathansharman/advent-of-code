@@ -5,13 +5,12 @@ use aoc::{
 	input::{ParseGrid, input},
 };
 
-aoc::test::test_part!(test1, part1, ?); // 7906956845 is too low. :(
+aoc::test::test_part!(test1, part1, 7906983895);
 aoc::test::test_part!(test2, part2, ?);
 
 pub fn part1() -> usize {
 	let mut board = Board::parse();
 	board.deduce();
-	println!("{board:?}");
 	board.print_time()
 }
 
@@ -131,15 +130,6 @@ impl Board {
 	}
 
 	fn deduce(&mut self) {
-		let Vector {
-			row: rows,
-			col: cols,
-		} = self.tiles.size();
-		self.tiles[(0, 0).into()] = DR;
-		self.tiles[(rows - 1, 0).into()] = UR;
-		self.tiles[(0, cols - 1).into()] = DL;
-		self.tiles[(rows - 1, cols - 1).into()] = UL;
-
 		let mut queue = Vec::new();
 		for (coords, _) in self.tiles.iter() {
 			queue.push(coords);
