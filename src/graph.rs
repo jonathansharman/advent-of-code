@@ -472,13 +472,9 @@ impl<T: Node> Graph<T> {
 		output
 	}
 
-	/// Uses Dijkstra's algorithm to compute shortest path info from the `start`
-	/// node to an arbitrary node that satisfies `pred`. If no such path exists,
-	/// this returns `None`.
-	pub fn one_to_all_shortest_paths<F>(&self, start: T) -> DijkstraResults<T>
-	where
-		F: Fn(&T) -> bool,
-	{
+	/// Uses Dijkstra's algorithm to compute shortest path info from the start
+	/// node to all other nodes.
+	pub fn one_to_all_shortest_paths(&self, start: T) -> DijkstraResults<T> {
 		self.0.one_to_all_shortest_paths(start)
 	}
 
