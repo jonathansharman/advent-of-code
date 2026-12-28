@@ -142,7 +142,8 @@ impl<T> Grid<T> {
 	/// An iterator over the columns of the grid.
 	pub fn cols(
 		&self,
-	) -> impl DoubleEndedIterator<Item = impl DoubleEndedIterator<Item = &T>> {
+	) -> impl DoubleEndedIterator<Item = impl DoubleEndedIterator<Item = &T>>
+	{
 		(0..self.size.col).map(|col_idx| {
 			self.tiles
 				.iter()
